@@ -1,0 +1,41 @@
+
+function enviar() {
+    const input = document.getElementById("pregunta");
+    const mensajes = document.getElementById("mensajes");
+
+    const texto = input.value.trim();
+
+    if (texto === "") return;
+
+    const usuario = document.createElement("p");
+    usuario.className = "usuario";
+    usuario.textContent = texto;
+    mensajes.appendChild(usuario);
+
+    let respuesta = "¡Interesante pregunta! Cuéntame más.";
+
+    const pregunta = texto.toLowerCase();
+
+    if (pregunta.includes("hola")) {
+        respuesta = "¡Hola! ¿Cómo estás?";
+    } else if (pregunta.includes("nombre")) {
+        respuesta = "Soy tu asistente virtual.";
+    } else if (pregunta.includes("hora")) {
+        respuesta = "La hora actual es " + new Date().toLocaleTimeString();
+    } else if (pregunta.includes("adiós")) {
+        respuesta = "¡Hasta pronto!";
+    }
+
+    const bot = document.createElement("p");
+    bot.className = "bot";
+    bot.textContent = respuesta;
+    mensajes.appendChild(bot);
+
+    input.value = "";
+    mensajes.scrollTop = mensajes.scrollHeight;
+}
+
+function borrar() {
+    document.getElementById("mensajes").innerHTML =
+        '<p class="bot">Conversación borrada. ¡Empecemos de nuevo!</p>';
+}
